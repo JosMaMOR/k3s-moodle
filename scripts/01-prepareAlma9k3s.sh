@@ -691,8 +691,6 @@ prepare_storage() {
   log_sub "Creando estructura de directorios..."
   mkdir -p "${RAID_BASE}/mariadb"
   mkdir -p "${RAID_BASE}/redis"
-  mkdir -p "${RAID_BASE}/moodle-html"
-  mkdir -p "${RAID_BASE}/moodle-data"
   log_ok "Directorios creados en ${RAID_BASE}/"
 
   # Permisos — deben coincidir con los UIDs de los contenedores:
@@ -705,12 +703,6 @@ prepare_storage() {
 
   chown -R 999:999   "${RAID_BASE}/redis"
   chmod -R 750       "${RAID_BASE}/redis"
-
-  chown -R 1001:1001 "${RAID_BASE}/moodle-html"
-  chmod -R 2777      "${RAID_BASE}/moodle-html"
-
-  chown -R 1001:1001 "${RAID_BASE}/moodle-data"
-  chmod -R 2777      "${RAID_BASE}/moodle-data"
 
   log_ok "Permisos configurados."
   ls -la "${RAID_BASE}/"
@@ -1005,7 +997,7 @@ verify_environment() {
   # Almacenamiento
   echo ""
   echo -e "  ${BOLD}Almacenamiento:${NC}"
-  for DIR in mariadb redis moodle-html moodle-data; do
+  for DIR in mariadb redis; do
     if [ -d "${RAID_BASE}/${DIR}" ]; then
       PERMS=$(stat -c "%U:%G %a" "${RAID_BASE}/${DIR}")
       log_ok "${RAID_BASE}/${DIR} — ${PERMS}"
