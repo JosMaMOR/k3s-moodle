@@ -216,7 +216,7 @@ install_dependencies() {
   log_sub "Instalando herramientas de sistema..."
   dnf install -y \
     htop \
-    iotop \
+    iotop-c \
     lsof \
     strace \
     rsync \
