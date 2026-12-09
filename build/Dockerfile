@@ -62,8 +62,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         netcat-traditional \
     && rm -rf /var/lib/apt/lists/*
 
-RUN curl -sS https://getcomposer.org/installer \
-    | php -- --install-dir=/usr/local/bin --filename=composer
+COPY --from=docker.io/library/composer:2 /usr/bin/composer /usr/local/bin/composer
+RUN composer --version
 
 # Moodle 5.1 estructura real:
 #   moodle/admin/cli/install.php  ← CLI de instalación (fuera de public/)
