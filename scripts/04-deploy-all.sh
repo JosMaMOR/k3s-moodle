@@ -3,6 +3,8 @@
 # Ejecutar como root después de 05-build-image.sh
 #
 
+# TODO: Hacer script 00, para generar los parametros de instalacion incluyendo version de k3s
+
 set -e
 
 echo "=========================================="
